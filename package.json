@@ -1,0 +1,18 @@
+{
+  "name": "fahed-alhanawi-site",
+  "version": "1.0.0",
+  "description": "Personal site of Fahed Alhanawi: bilingual web design, research and projects, with an interactive mind map.",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js"
+  },
+  "author": "Fahed Alhanawi",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource-variable/readex-pro": "^5.3.0"
+  }
+}

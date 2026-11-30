@@ -1,0 +1,1729 @@
+/*
+ * Fahed Alhanawi — portfolio.
+ *
+ * Two grounds: the river green the page stands on, and one sheet of pale
+ * paper for the reading matter. One accent, straw, kept for small things.
+ * Two families: Fraunces (Aref Ruqaa in Arabic) for display, Readex Pro for
+ * everything else, in both scripts.
+ *
+ * Layout uses logical properties throughout, so the page mirrors when daad
+ * switches <html dir>. Anything that must not mirror says so.
+ *
+ * Contents: fonts, tokens, base, helpers, bar, hero, plan (the mind map),
+ * tree (the map as a list), sheet and its sections, contact, foot, motion,
+ * print.
+ */
+
+/* ---------- fonts (self-hosted, SIL Open Font License) ---------- */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Readex Pro";
+  src: url("../fonts/readex-pro-latin.woff2") format("woff2");
+  font-weight: 160 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Readex Pro";
+  src: url("../fonts/readex-pro-arabic.woff2") format("woff2");
+  font-weight: 160 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("../fonts/aref-ruqaa-arabic-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* ---------- tokens ---------- */
+
+:root {
+  --river: #0f3535;
+  --river-lift: #174444;
+  --paper: #eef2ee;
+  --ink: #0d2b2b;
+  --ink-soft: #40595a;
+  --foam: #eef2ee;
+  --mist: #c2d1ca;
+  --straw: #e2cd8c;
+  --straw-lift: #ecdba6;
+  --rule-river: rgba(238, 242, 238, 0.2);
+  --rule-paper: rgba(13, 43, 43, 0.18);
+
+  --display: "Fraunces", "Aref Ruqaa", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --text: "Readex Pro", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+
+  --small: 0.875rem;
+  --body: 1.0625rem;
+  --h3: 1.375rem;
+  --h2: clamp(2.25rem, 1.1rem + 3.9vw, 4.25rem);
+  --h1: clamp(4rem, 1rem + 11vw, 10.5rem);
+  --leading: 1.65;
+
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --frame: clamp(8px, 1.4vw, 20px);
+  --round: clamp(20px, 2.6vw, 36px);
+  --gap: clamp(16px, 2.4vw, 40px);
+  --page: 1320px;
+  --bar: 64px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spring: cubic-bezier(0.2, 1.25, 0.3, 1);
+  --focus: var(--straw);
+}
+
+/* Arabic is set larger and looser than Latin, in its own display face. */
+html:lang(ar) {
+  --display: "Aref Ruqaa", "Fraunces", serif;
+  --leading: 1.95;
+  font-size: 112.5%;
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--bar) + 20px);
+}
+
+body {
+  margin: 0;
+  background: var(--river);
+  color: var(--foam);
+  font-family: var(--text);
+  font-size: var(--body);
+  font-weight: 320;
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 380;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: 440;
+  line-height: 1.22;
+}
+
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  max-width: 100%;
+}
+
+/* Arabic letters join: tracking pulls the joins apart. No bold or italic
+   is ever synthesised, in either script. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) :is(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The page is held back for at most two seconds while daad swaps the English
+   text for Arabic, so an Arabic reader never sees a flash of English. */
+html.daad-cloak:not([data-daad-ready]) body {
+  visibility: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--straw);
+  color: var(--ink);
+}
+
+/* ---------- helpers ---------- */
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--straw);
+  color: var(--ink);
+  font-weight: 480;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.skip--inline {
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: currentColor;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+:lang(ar) .link {
+  text-underline-offset: 0.5em;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 54px;
+  padding: 0.4em 1.7em;
+  border-radius: 999px;
+  background: var(--straw);
+  color: var(--ink);
+  font-weight: 480;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.6s var(--spring), background-color 0.25s;
+}
+
+.button:hover {
+  background: var(--straw-lift);
+}
+
+.button__label {
+  display: inline-block;
+  transition: transform 0.6s var(--spring);
+}
+
+.button--ink {
+  --focus: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button--ink:hover {
+  background: var(--river-lift);
+}
+
+.textbutton {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--mist);
+  font: inherit;
+  font-size: var(--small);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-river);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.textbutton:hover {
+  color: var(--foam);
+  text-decoration-color: currentColor;
+}
+
+.address {
+  font-size: var(--small);
+  color: var(--ink-soft);
+}
+
+/* ---------- bar ---------- */
+
+.bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  min-block-size: var(--bar);
+  padding: 10px var(--gutter);
+  background: var(--river);
+}
+
+.bar__name {
+  flex: 1 1 0;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 420;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:lang(ar) .bar__name {
+  font-weight: 700;
+}
+
+/* With scripts on, the small name appears once the large one has scrolled away. */
+.js .bar__name {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.35s, transform 0.5s var(--ease), visibility 0s 0.35s;
+}
+
+.js.is-scrolled .bar__name {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.bar__nav {
+  display: flex;
+  gap: clamp(14px, 2.2vw, 36px);
+  font-size: 0.9375rem;
+}
+
+.bar__nav a {
+  padding-block: 8px;
+  color: var(--mist);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.bar__nav a:hover {
+  color: var(--foam);
+  text-decoration-color: var(--straw);
+}
+
+.bar__tools {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* The language switch keeps its order in both directions: it is a pair of
+   names, not a sentence. */
+.lang {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--rule-river);
+  border-radius: 999px;
+  isolation: isolate;
+}
+
+.lang::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--foam);
+  transition: transform 0.5s var(--ease);
+}
+
+html[lang="ar"] .lang::before {
+  transform: translateX(100%);
+}
+
+.lang button {
+  min-block-size: 32px;
+  padding: 2px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--mist);
+  font-family: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.lang button[lang="ar"] {
+  font-size: 14.5px;
+}
+
+.lang button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.bar__wa {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 2px 18px;
+  border: 1px solid var(--rule-river);
+  border-radius: 999px;
+  font-size: var(--small);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.bar__wa:hover {
+  border-color: var(--straw);
+  background: var(--straw);
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+
+.opening {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  max-inline-size: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(24px, 6vh, 72px) var(--gutter) clamp(32px, 6vh, 64px);
+}
+
+.hero__name {
+  grid-column: 1 / span 7;
+  inline-size: min-content;
+  margin-inline-start: -0.045em;
+  font-size: var(--h1);
+  font-weight: 330;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -5px + var(--sy, 0) * 0.08px), 0);
+}
+
+:lang(ar) .hero__name {
+  margin-inline-start: 0;
+  padding-block: 0.12em 0.22em;
+  line-height: 1.22;
+}
+
+.hero__say {
+  grid-column: 8 / -1;
+  max-inline-size: 33rem;
+  padding-block-end: 0.6rem;
+}
+
+.hero__lede {
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 1rem + 1.2vw, 1.95rem);
+  font-weight: 360;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+
+:lang(ar) .hero__lede {
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.hero__sub {
+  margin-block-start: 1.1rem;
+  color: var(--mist);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-block-start: 1.9rem;
+}
+
+.hero .link {
+  text-decoration-color: var(--straw);
+}
+
+/* ---------- plan: the mind map ---------- */
+
+.plan {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--gutter) clamp(44px, 6vw, 88px);
+}
+
+.plan__stage {
+  max-inline-size: var(--page);
+  margin-inline: auto;
+}
+
+.plan[data-view="map"] .plan__list,
+.plan[data-view="list"] .plan__stage,
+.plan[data-view="list"] .plan__caption {
+  display: none;
+}
+
+/* Until the map is drawn on a wide screen, keep the list's place without
+   showing it, so the two never flash one after the other. */
+.plan-wait .plan[data-view="list"] .plan__list {
+  visibility: hidden;
+  max-block-size: 640px;
+  overflow: hidden;
+}
+
+.map {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.map text {
+  font-family: var(--text);
+  dominant-baseline: central;
+  user-select: none;
+}
+
+.map-probe {
+  visibility: hidden;
+}
+
+.map-far,
+.map-walls {
+  fill: none;
+  stroke: var(--foam);
+  vector-effect: non-scaling-stroke;
+}
+
+.map-far {
+  stroke-opacity: 0.075;
+  transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px - var(--sy, 0) * 0.05px));
+}
+
+.map-walls {
+  stroke-opacity: 0.24;
+  transform: translate(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 4px));
+}
+
+.map-dial {
+  stroke-width: 5;
+  stroke-opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.map-road,
+.map-lane,
+.map-pulse {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.map-road {
+  stroke: var(--foam);
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+  transition: stroke 0.3s, stroke-opacity 0.3s, stroke-width 0.3s;
+}
+
+.map-lane {
+  stroke: var(--foam);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+  transition: stroke 0.3s, stroke-opacity 0.3s, stroke-width 0.3s;
+}
+
+.map-road.is-on,
+.map-lane.is-on {
+  stroke: var(--straw);
+  stroke-opacity: 1;
+  stroke-width: 1.8;
+}
+
+.map-pulse {
+  stroke: var(--straw);
+  stroke-width: 2.4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-centre circle {
+  fill: var(--paper);
+}
+
+.map-centre .map-centre__ring {
+  fill: none;
+  stroke: var(--foam);
+  stroke-opacity: 0.4;
+}
+
+.map-centre text {
+  fill: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  text-anchor: middle;
+  letter-spacing: -0.015em;
+}
+
+:lang(ar) .map-centre text {
+  font-weight: 700;
+}
+
+.map-node {
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+}
+
+.map-node .hit {
+  fill: transparent;
+}
+
+.map-node .halo {
+  fill: none;
+  stroke: var(--straw);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.map-node:focus-visible .halo {
+  opacity: 1;
+}
+
+.map-node .plate {
+  fill: var(--river);
+  stroke: var(--foam);
+  stroke-opacity: 0.55;
+  transition: stroke 0.3s, stroke-opacity 0.3s, fill 0.3s;
+}
+
+.map-node--branch text,
+.map-probe--branch {
+  fill: var(--foam);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 430;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  text-anchor: middle;
+}
+
+:lang(ar) .map-node--branch text,
+:lang(ar) .map-probe--branch {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.map-node--leaf text,
+.map-probe--leaf {
+  fill: var(--foam);
+  fill-opacity: 0.9;
+  font-size: 15px;
+  font-weight: 340;
+  transition: fill 0.3s, fill-opacity 0.3s;
+}
+
+:lang(ar) .map-node--leaf text,
+:lang(ar) .map-probe--leaf {
+  font-size: 16px;
+}
+
+.map-node .dot {
+  fill: var(--river);
+  stroke: var(--foam);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.map-node.is-on .plate {
+  stroke: var(--straw);
+  stroke-opacity: 1;
+}
+
+.map-node.is-active .plate {
+  fill: var(--river-lift);
+}
+
+.map-node.is-active .dot,
+.map-node--leaf:focus-visible .dot {
+  fill: var(--straw);
+  stroke: var(--straw);
+}
+
+.map-node.is-active text {
+  fill: var(--straw);
+  fill-opacity: 1;
+}
+
+.map-group {
+  transition: opacity 0.35s;
+}
+
+.map.has-active .map-group:not(.is-on) {
+  opacity: 0.62;
+}
+
+.plan__caption {
+  display: grid;
+  max-inline-size: 43rem;
+  min-block-size: 8.25rem;
+  margin: clamp(10px, 1.6vw, 22px) auto 0;
+  text-align: center;
+}
+
+.cap {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+
+.cap--note,
+.plan__caption.has-note .cap--idle {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.plan__caption.has-note .cap--note {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cap--idle {
+  color: var(--mist);
+  font-size: 0.9375rem;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cap__hint,
+.cap__plan {
+  display: block;
+}
+
+.cap__hint--touch {
+  display: none;
+}
+
+.cap__title {
+  color: var(--straw);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 420;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.25;
+}
+
+:lang(ar) .cap__title {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.cap__text {
+  margin-block-start: 0.3rem;
+  text-wrap: balance;
+}
+
+.cap__where {
+  margin-block-start: 0.35rem;
+  color: var(--mist);
+  font-size: var(--small);
+}
+
+.cap__where a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-inline-start: 0.4em;
+  color: var(--straw);
+}
+
+.plan__switch {
+  margin-block-start: 6px;
+  text-align: center;
+}
+
+/* ---------- tree: the map as a list ---------- */
+
+.tree {
+  --trunk: 44px;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  padding-block-start: 8px;
+}
+
+.tree__centre {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: calc(2 * var(--trunk));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 420;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.tree__centre span {
+  max-inline-size: min-content;
+}
+
+:lang(ar) .tree__centre {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tree__centre::before,
+.tree__centre::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--rule-river);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.tree__centre::after {
+  inset: -34px;
+  opacity: 0.55;
+}
+
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree__branches {
+  position: relative;
+  padding-inline-start: var(--trunk);
+}
+
+/* The trunk: the outer wall, unrolled. */
+.tree__branches::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 30px;
+  inset-inline-start: calc(var(--trunk) - 0.5px);
+  border-inline-start: 1px solid var(--rule-river);
+}
+
+.tree__branch {
+  position: relative;
+  padding-block-start: 34px;
+  padding-inline-start: 26px;
+}
+
+.tree__branch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 43px;
+  inset-inline-start: -7px;
+  inline-size: 13px;
+  block-size: 13px;
+  border: 1.5px solid var(--foam);
+  border-radius: 50%;
+  background: var(--river);
+}
+
+.tree__title {
+  display: inline-block;
+  padding-block: 2px;
+  font-family: var(--display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+:lang(ar) .tree__title {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tree__title:hover,
+.tree__leaves a:hover {
+  color: var(--straw);
+}
+
+.tree__note {
+  max-inline-size: 36ch;
+  color: var(--mist);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+:lang(ar) .tree__note {
+  line-height: 1.8;
+}
+
+.tree__leaves {
+  margin-block-start: 8px !important;
+}
+
+.tree__leaves li {
+  position: relative;
+}
+
+.tree__leaves li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 23px;
+  inset-inline-start: -26px;
+  inline-size: 18px;
+  border-block-start: 1px solid var(--rule-river);
+}
+
+.tree__leaves a {
+  display: flex;
+  align-items: center;
+  min-block-size: 46px;
+  padding-block: 6px;
+  text-decoration: none;
+}
+
+.tree__leaves a::before {
+  content: "";
+  flex: none;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline: -4px 14px;
+  border: 1.5px solid var(--foam);
+  border-radius: 50%;
+  background: var(--river);
+}
+
+/* On a phone the leaves' notes would double the length of the list; the
+   sections below say the same things in full. */
+.tree__leaves .tree__note {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .tree {
+    --trunk: 56px;
+    max-inline-size: var(--page);
+  }
+
+  .tree__centre {
+    margin-inline: auto;
+    font-size: 1.25rem;
+  }
+
+  .tree__branches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(20px, 2.6vw, 40px);
+    margin-block-start: 56px !important;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--rule-river);
+  }
+
+  .tree__branches::before {
+    inset-block: -56px auto;
+    inset-inline-start: calc(50% - 0.5px);
+    block-size: 56px;
+  }
+
+  .tree__branch {
+    padding-block-start: 30px;
+    padding-inline-start: 0;
+  }
+
+  .tree__branch::before {
+    inset-block-start: -7px;
+    inset-inline-start: 0;
+  }
+
+  .tree__leaves {
+    margin-block-start: 14px !important;
+  }
+
+  .tree__leaves li::before {
+    display: none;
+  }
+
+  .tree__leaves a {
+    min-block-size: 0;
+    padding-block: 8px 2px;
+  }
+
+  .tree__leaves a::before {
+    margin-inline: 0 12px;
+  }
+
+  .tree__leaves .tree__note {
+    display: block;
+    padding-inline-start: 21px;
+    padding-block-end: 6px;
+  }
+}
+
+/* ---------- sheet ---------- */
+
+.sheet {
+  --focus: var(--ink);
+  position: relative;
+  z-index: 2;
+  margin-inline: var(--frame);
+  padding: clamp(52px, 8vw, 124px) clamp(20px, 5vw, 84px) clamp(60px, 9vw, 136px);
+  border-radius: var(--round);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 330;
+}
+
+.sheet > section {
+  max-inline-size: 1160px;
+  margin-inline: auto;
+}
+
+.sheet > section + section {
+  margin-block-start: clamp(84px, 12vw, 176px);
+}
+
+.sheet h2 {
+  font-size: var(--h2);
+  font-weight: 360;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+
+:lang(ar) .sheet h2 {
+  line-height: 1.4;
+}
+
+.sheet h3 + p,
+.sheet p + p {
+  margin-block-start: 0.6rem;
+}
+
+.sheet ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Work: the lead story, set wider than the sections after it. */
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.sheet .work__title {
+  grid-column: 1 / span 9;
+  font-size: clamp(2.6rem, 1.1rem + 5.6vw, 5.9rem);
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+:lang(ar) .sheet .work__title {
+  line-height: 1.35;
+}
+
+.work__lead {
+  grid-column: 1 / span 8;
+  margin-block-start: clamp(22px, 3vw, 44px);
+  font-size: clamp(1.2rem, 1rem + 0.72vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+:lang(ar) .work__lead {
+  line-height: 1.85;
+}
+
+.work__facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.4vw, 56px);
+  margin-block-start: clamp(40px, 6vw, 88px);
+  padding-block-start: clamp(24px, 3vw, 40px);
+  border-block-start: 1px solid var(--ink);
+}
+
+.work__close {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-block-start: clamp(36px, 5vw, 72px);
+}
+
+.work__close > p:first-child {
+  max-inline-size: 30rem;
+  color: var(--ink-soft);
+}
+
+.work__visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-block-start: 0 !important;
+}
+
+/* The other sections: title on the start side, matter on the end side. */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.split__head {
+  grid-column: 1 / span 4;
+  position: sticky;
+  inset-block-start: calc(var(--bar) + 28px);
+}
+
+.split__head p {
+  max-inline-size: 23rem;
+  margin-block-start: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.split__body {
+  grid-column: 6 / -1;
+  padding-block-start: 0.5rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px) clamp(28px, 4vw, 64px);
+}
+
+/* How I work: four steps on one line of road. */
+
+.steps {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 11rem) minmax(0, 1fr);
+  column-gap: clamp(14px, 2vw, 28px);
+  align-items: baseline;
+  padding-block-end: clamp(22px, 2.6vw, 34px);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 2.5rem 0;
+  inset-inline-start: calc(1.25rem - 0.5px);
+  border-inline-start: 1px solid var(--rule-paper);
+}
+
+.sheet .steps h3 + p {
+  margin-block-start: 0;
+}
+
+.statement {
+  margin-block-start: clamp(20px, 3vw, 40px);
+  padding-inline-start: clamp(18px, 2vw, 28px);
+  border-inline-start: 3px solid var(--straw);
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem);
+  font-weight: 380;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.38;
+}
+
+:lang(ar) .statement {
+  font-family: var(--text);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* Leadership: three school years on one line. */
+
+.years {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 40px);
+  margin: 0 0 clamp(44px, 5.4vw, 80px);
+  padding: 0;
+  border-block-start: 1px solid var(--ink);
+  list-style: none;
+}
+
+.years li {
+  position: relative;
+  padding-block-start: 1.7rem;
+}
+
+.years li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-start: 0;
+  inline-size: 11px;
+  block-size: 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+/* The year that is still running. */
+.years li:last-child::before {
+  background: var(--straw);
+}
+
+.years__when {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 360;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.1;
+}
+
+.sheet .years h3 {
+  margin-block-start: 0.55rem;
+  font-family: var(--text);
+  font-size: 1rem;
+  font-weight: 520;
+  line-height: 1.4;
+}
+
+:lang(ar) .sheet .years h3 {
+  line-height: 1.7;
+}
+
+.years h3 + p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-block: 0.7rem 0.2rem;
+  padding: 0.18em 0.9em;
+  border-radius: 999px;
+  background: var(--straw);
+  font-size: 0.8125rem;
+  font-weight: 450;
+}
+
+/* Projects: an index, not a wall of cards. */
+
+.index {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--ink);
+  list-style: none;
+}
+
+.index__row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding-block: clamp(18px, 2.2vw, 28px);
+  border-block-end: 1px solid var(--rule-paper);
+}
+
+.index__name {
+  grid-row: 1 / span 2;
+}
+
+.sheet .index__blurb,
+.sheet .index__links {
+  grid-column: 2;
+  margin-block-start: 0;
+}
+
+.sheet .index__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-block-start: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.index__links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+}
+
+/* ---------- contact ---------- */
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding: clamp(72px, 11vw, 168px) var(--gutter) clamp(44px, 6vw, 88px);
+}
+
+.contact::before,
+.contact::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -300px;
+  inset-inline-end: -220px;
+  inline-size: 720px;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule-river);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact::after {
+  inset-block-end: -180px;
+  inset-inline-end: -100px;
+  inline-size: 480px;
+  opacity: 0.6;
+}
+
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--page);
+  margin-inline: auto;
+}
+
+.contact h2 {
+  max-inline-size: 11ch;
+  font-size: clamp(2.7rem, 1.2rem + 5.8vw, 6.2rem);
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+:lang(ar) .contact h2 {
+  line-height: 1.35;
+}
+
+.contact__text {
+  max-inline-size: 33rem;
+  margin-block-start: 1.6rem;
+  color: var(--mist);
+  font-size: 1.125rem;
+}
+
+.contact__actions {
+  margin-block-start: 2rem;
+}
+
+.contact__lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 64px;
+  margin-block-start: clamp(44px, 6vw, 88px);
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--rule-river);
+}
+
+.contact__lines dt {
+  color: var(--mist);
+  font-size: 0.8125rem;
+}
+
+.contact__lines dd {
+  font-size: 1.125rem;
+}
+
+.contact__lines a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  text-decoration-color: var(--straw);
+}
+
+/* ---------- foot ---------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 32px;
+  max-inline-size: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 18px var(--gutter) 30px;
+  color: var(--mist);
+  font-size: 0.8125rem;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 1040px) {
+  .hero {
+    display: block;
+  }
+
+  .hero__say {
+    max-inline-size: 36rem;
+    margin-block-start: clamp(20px, 4vw, 36px);
+    padding-block-end: 0;
+  }
+
+  .split {
+    display: block;
+  }
+
+  .split__head {
+    position: static;
+    margin-block-end: clamp(24px, 4vw, 40px);
+  }
+
+  .split__head p {
+    max-inline-size: 34rem;
+  }
+
+  .sheet .work__title,
+  .work__lead {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .bar__nav {
+    display: none;
+  }
+
+  .bar__name {
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --bar: 58px;
+    --body: 1rem;
+  }
+
+  .bar {
+    gap: 10px;
+  }
+
+  .work__facts,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .steps li > p {
+    grid-column: 2;
+    margin-block-start: 0.2rem;
+  }
+
+  /* The three years turn to run down the page. */
+  .years {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-inline-start: 26px;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--ink);
+  }
+
+  .years li {
+    padding-block: 0 1.6rem;
+  }
+
+  .years li:last-child {
+    padding-block-end: 0.2rem;
+  }
+
+  .years li::before {
+    inset-block-start: 0.7rem;
+    inset-inline-start: -32px;
+  }
+
+  .index__row {
+    display: block;
+  }
+
+  .sheet .index__blurb {
+    margin-block-start: 0.4rem;
+  }
+
+  .work__close {
+    display: block;
+  }
+
+  .work__visit {
+    margin-block-start: 1.4rem !important;
+  }
+
+  .contact__lines {
+    gap: 14px 40px;
+  }
+}
+
+@media (max-width: 540px) {
+  /* The small name gives its place to the two controls. */
+  .bar__name {
+    display: none;
+  }
+
+  .bar__tools {
+    justify-content: space-between;
+  }
+
+  .hero__actions .button {
+    inline-size: 100%;
+  }
+}
+
+@media (hover: none) {
+  .cap__hint--point {
+    display: none;
+  }
+
+  .cap__hint--touch {
+    display: block;
+  }
+}
+
+/* ---------- motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One short entrance for the opening lines; it is over in well under a second. */
+  .hero__say > * {
+    animation: rise 0.5s var(--ease) backwards;
+  }
+
+  .hero__say > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .hero__say > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .map-dial {
+    animation: turn 420s linear infinite;
+  }
+
+  .plan:not(.is-live) .map-dial {
+    animation-play-state: paused;
+  }
+
+  /* Scroll reveals. Nothing is hidden until a real scroll has happened (see
+     page.js), so a reader who never scrolls, or a tool that captures the whole
+     page at once, always gets every word. */
+  [data-reveal] {
+    transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .reveal-wait {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  .lang-fade main {
+    animation: fade-in 0.4s var(--ease);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero__name,
+  .map-far,
+  .map-walls {
+    transform: none !important;
+  }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  .bar,
+  .skip,
+  .plan__stage,
+  .plan__caption,
+  .plan__switch,
+  .contact::before,
+  .contact::after {
+    display: none !important;
+  }
+
+  .plan .plan__list {
+    display: block !important;
+    visibility: visible !important;
+    max-block-size: none !important;
+  }
+
+  body,
+  .sheet {
+    background: #fff;
+    color: #000;
+  }
+
+  .reveal-wait {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* The in-page skip link stays out of sight until it has keyboard focus. */
+.skip--inline:not(:focus) {
+  transform: none;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

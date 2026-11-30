@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Fahed Alhanawi, web designer in Baghdad</title>
+  <meta name="description" content="Fahed Alhanawi designs and builds websites in Arabic and English for businesses in Baghdad. On this page: his web design work, his work with ArTourBagh (a University of Bologna project in Baghdad), student leadership, and projects on GitHub." data-i18n-attr="content:meta.description">
+
+  <!-- Search engines are asked not to list this page. Delete the next line
+       to let them in. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fahed Alhanawi, web designer in Baghdad" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="Fahed Alhanawi designs and builds websites in Arabic and English for businesses in Baghdad. On this page: his web design work, his work with ArTourBagh (a University of Bologna project in Baghdad), student leadership, and projects on GitHub." data-i18n-attr="content:meta.description">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ar_IQ">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f3535">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f3535'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23eef2ee' stroke-opacity='.6' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e2cd8c'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script>
+    /* Runs before the first paint: marks the page as scripted, and when the
+       visitor's language is Arabic keeps the English text out of sight until
+       daad has swapped it (never for longer than two seconds). */
+    (function (d) {
+      var h = d.documentElement;
+      h.className = h.className.replace('no-js', 'js');
+      function pick(value) {
+        value = String(value || '').toLowerCase().split(/[-_]/)[0];
+        return value === 'ar' || value === 'en' ? value : '';
+      }
+      var lang = '';
+      try { lang = pick(new URLSearchParams(location.search).get('lang')); } catch (e) {}
+      try { lang = lang || pick(localStorage.getItem('daad:lang')); } catch (e) {}
+      if (!lang) {
+        (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])
+          .some(function (tag) { lang = pick(tag); return lang; });
+      }
+      if (lang === 'ar') {
+        h.classList.add('daad-cloak');
+        ['readex-pro-arabic', 'aref-ruqaa-arabic-700'].forEach(function (name) {
+          var link = d.createElement('link');
+          link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = '';
+          link.href = 'assets/fonts/' + name + '.woff2';
+          d.head.appendChild(link);
+        });
+        setTimeout(function () { h.setAttribute('data-daad-ready', ''); }, 2000);
+      }
+      if (window.innerWidth >= 900) {
+        h.classList.add('plan-wait');
+        setTimeout(function () { h.classList.remove('plan-wait'); }, 2500);
+      }
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar__name" href="#top" data-i18n="name">Fahed Alhanawi</a>
+    <nav class="bar__nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#leadership" data-i18n="nav.leadership">Leadership</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="bar__tools">
+      <div class="lang" role="group" dir="ltr" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-daad-set="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-daad-set="ar" lang="ar" aria-pressed="false">العربية</button>
+      </div>
+      <a class="bar__wa" data-link="whatsapp" href="https://wa.me/9647863004260" target="_blank" rel="noopener"><span data-i18n="nav.whatsapp">WhatsApp</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="opening" id="top">
+      <section class="hero" aria-labelledby="hero-name">
+        <h1 class="hero__name" id="hero-name" data-i18n="name">Fahed Alhanawi</h1>
+        <div class="hero__say">
+          <p class="hero__lede" data-i18n="hero.lede">I design and build websites in Arabic and English for businesses in Baghdad.</p>
+          <p class="hero__sub" data-i18n="hero.sub">I work solo as a freelance web designer and developer, and I am a student in Baghdad. The map holds the rest: a heritage survey, student leadership and economics projects.</p>
+          <p class="hero__actions">
+            <a class="button" data-magnetic data-link="whatsapp" href="https://wa.me/9647863004260" target="_blank" rel="noopener"><span class="button__label"><span data-i18n="hero.cta">Message me on WhatsApp</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+            <a class="link" href="#projects" data-i18n="hero.secondary">See the projects</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="plan" id="map" aria-labelledby="map-title" data-view="list">
+        <h2 class="sr-only" id="map-title" data-i18n="map.title">Mind map of my work</h2>
+        <a class="skip skip--inline" href="#work" data-i18n="a11y.skipMap">Skip the map</a>
+        <p class="sr-only" id="map-keys" data-i18n="map.keys">Use the arrow keys or Tab to move between the items of the map. Enter opens the item.</p>
+
+        <!-- The interactive map is drawn here by assets/js/map.js. -->
+        <div class="plan__stage" data-map-stage hidden></div>
+
+        <div class="plan__caption" data-map-caption hidden>
+          <p class="cap cap--idle" data-cap-idle>
+            <span class="cap__hint cap__hint--point" data-i18n="map.hint">Point at any part of the map to read about it, or move through it with the arrow keys.</span>
+            <span class="cap__hint cap__hint--touch" data-i18n="map.hintTouch">Tap any part of the map to read about it.</span>
+            <span class="cap__plan" data-i18n="map.plan">The plan borrows from Baghdad’s Round City: one centre, four gates.</span>
+          </p>
+          <div class="cap cap--note" data-cap-note aria-hidden="true">
+            <p class="cap__title" data-cap-title></p>
+            <p class="cap__text" data-cap-text></p>
+            <p class="cap__where" data-cap-where></p>
+          </div>
+        </div>
+
+        <!-- The same tree as a plain list: what a screen reader, a small phone
+             or a browser without JavaScript gets. Written by `npm run build`. -->
+        <div class="plan__list" data-map-list>
+          <!-- build:map -->
+          <div class="tree">
+            <p class="tree__centre" aria-hidden="true"><span data-i18n="name">Fahed Alhanawi</span></p>
+            <ul class="tree__branches">
+              <li class="tree__branch">
+                <a class="tree__title" href="#work" data-i18n="map.studio.label">Web design</a>
+                <p class="tree__note" data-i18n="map.studio.note">Websites in Arabic and English for businesses in Baghdad. I run my own web design business.</p>
+                <ul class="tree__leaves">
+                  <li>
+                    <a href="#work" data-i18n="map.clinic.label">Dental clinic website</a>
+                    <p class="tree__note" data-i18n="map.clinic.note">A website in Arabic and English for a dental clinic in Baghdad. The website is live, and I look after it.</p>
+                  </li>
+                  <li>
+                    <a href="#method" data-i18n="map.method.label">How I work</a>
+                    <p class="tree__note" data-i18n="map.method.note">I research the business, plan the site and write the build brief, build with Claude Code, then test and deploy it myself.</p>
+                  </li>
+                  <li>
+                    <a href="https://fahedalhanawi2-wq.github.io/daad/" target="_blank" rel="noopener"><span data-i18n="project.daad.name">daad</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.daad.blurb">An open-source toolkit for bilingual Arabic/English static sites. About 3 KB gzipped, with 35 tests. This site uses it.</p>
+                  </li>
+                </ul>
+              </li>
+              <li class="tree__branch">
+                <a class="tree__title" href="#projects" data-i18n="map.economics.label">Economics and data</a>
+                <p class="tree__note" data-i18n="map.economics.note">A research paper in progress, and projects with their code on GitHub.</p>
+                <ul class="tree__leaves">
+                  <li>
+                    <a href="#paper" data-i18n="map.paper.label">Oil fund paper</a>
+                    <p class="tree__note" data-i18n="map.paper.note">Should Iraq save part of its oil revenue in a Norway-style fund? A research paper, in progress.</p>
+                  </li>
+                  <li>
+                    <a href="https://fahedalhanawi2-wq.github.io/iraq-oil-fund-simulator/" target="_blank" rel="noopener"><span data-i18n="project.iraq-oil-fund-simulator.name">Oil Fund Simulator</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.iraq-oil-fund-simulator.blurb">An interactive counterfactual: what if Iraq had saved part of its oil revenue since 2005? Built on OPEC and Central Bank of Iraq data.</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/fahedalhanawi2-wq/transfer-price-index" target="_blank" rel="noopener"><span data-i18n="project.transfer-price-index.name">Transfer Price Index</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.transfer-price-index.blurb">A price index of football transfer fees, 1992–2022, built with a hedonic regression on paid transfers in nine European leagues.</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/fahedalhanawi2-wq/Global-Macro-Tracker" target="_blank" rel="noopener"><span data-i18n="project.global-macro-tracker.name">Global Macro Tracker</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.global-macro-tracker.blurb">The S&amp;P 500, crude oil and gold rebased to 100, in Python. Refreshed weekly.</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/fahedalhanawi2-wq/Baghdad-Data-Pipeline" target="_blank" rel="noopener"><span data-i18n="project.baghdad-data-pipeline.name">Baghdad Data Pipeline</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.baghdad-data-pipeline.blurb">Hourly weather for Baghdad, collected by GitHub Actions since 5 March 2026.</p>
+                  </li>
+                </ul>
+              </li>
+              <li class="tree__branch">
+                <a class="tree__title" href="#leadership" data-i18n="map.leadership.label">Leadership</a>
+                <p class="tree__note" data-i18n="map.leadership.note">Three years of leadership roles in my school’s student organization.</p>
+                <ul class="tree__leaves">
+                  <li>
+                    <a href="#leadership" data-i18n="map.outreach.label">Head of Outreach, 2026–27</a>
+                    <p class="tree__note" data-i18n="map.outreach.note">My current role in the student organization.</p>
+                  </li>
+                  <li>
+                    <a href="#leadership" data-i18n="map.sports.label">Head of Sports, 2025–26</a>
+                    <p class="tree__note" data-i18n="map.sports.note">Organised sports tournaments, including football tournaments.</p>
+                  </li>
+                  <li>
+                    <a href="#leadership" data-i18n="map.social.label">Head of Social Responsibility, 2024–25</a>
+                    <p class="tree__note" data-i18n="map.social.note">Ran donation campaigns, including a back-to-school drive and a Ramadan iftar campaign.</p>
+                  </li>
+                  <li>
+                    <a href="#camp" data-i18n="map.camp.label">Regional leadership camp</a>
+                    <p class="tree__note" data-i18n="map.camp.note">Selected three years running to represent my school at a regional student leadership camp.</p>
+                  </li>
+                  <li>
+                    <a href="#challenge" data-i18n="map.challenge.label">Iraq Investment Challenge</a>
+                    <p class="tree__note" data-i18n="map.challenge.note">An inter-school virtual stock market competition I proposed for schools in Baghdad, Erbil and Sulaymaniyah. Proposed, in development.</p>
+                  </li>
+                </ul>
+              </li>
+              <li class="tree__branch">
+                <a class="tree__title" href="#research" data-i18n="map.research.label">Research and heritage</a>
+                <p class="tree__note" data-i18n="map.research.note">My work with ArTourBagh, a University of Bologna project on archaeology and cultural tourism in Baghdad.</p>
+                <ul class="tree__leaves">
+                  <li>
+                    <a href="https://site.unibo.it/artourbagh/en" target="_blank" rel="noopener"><span data-i18n="map.ambassador.label">Young Heritage Ambassador</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="map.ambassador.note">The first Young Heritage Ambassador of ArTourBagh. The link goes to the project’s website.</p>
+                  </li>
+                  <li>
+                    <a href="#research" data-i18n="map.survey.label">Student heritage survey</a>
+                    <p class="tree__note" data-i18n="map.survey.note">A statistical survey I designed and led, asking students what Iraqi heritage means to them.</p>
+                  </li>
+                  <li>
+                    <a href="https://fahedalhanawi2-wq.github.io/baghdad-heritage-map/" target="_blank" rel="noopener"><span data-i18n="project.baghdad-heritage-map.name">Baghdad Heritage Map</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                    <p class="tree__note" data-i18n="project.baghdad-heritage-map.blurb">Twelve historic sites in Baghdad on one map, in English and Arabic, each with its dates and sources, and a walk through old Rusafa. An independent project.</p>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <!-- /build:map -->
+        </div>
+
+        <p class="plan__switch">
+          <button type="button" class="textbutton" data-map-toggle hidden>
+            <span data-when="map" data-i18n="map.asList">Show the map as a list</span>
+            <span data-when="list" data-i18n="map.asMap" hidden>Show the list as a map</span>
+          </button>
+        </p>
+      </section>
+    </div>
+
+    <div class="sheet">
+      <section class="work" id="work" aria-labelledby="work-title">
+        <h2 class="work__title" id="work-title" data-reveal data-i18n="work.title">A website for a dental clinic in Baghdad</h2>
+        <p class="work__lead" data-reveal data-i18n="work.p1">I run my own web design business in Baghdad. For a dental clinic here, I designed and built a website in Arabic and English, from the first plan to the live site.</p>
+        <div class="work__facts">
+          <div data-reveal>
+            <h3 data-i18n="work.builtTitle">What I built</h3>
+            <p data-i18n="work.built">The clinic’s website is in Arabic and English. It has profile pages for the doctors, pages for the services, a gallery, and an appointment form that goes to the clinic’s WhatsApp.</p>
+          </div>
+          <div data-reveal>
+            <h3 data-i18n="work.ruleTitle">One rule</h3>
+            <p data-i18n="work.rule">The gallery shows only the clinic’s own patients. I do not use stock before-and-after photos, on principle.</p>
+          </div>
+          <div data-reveal>
+            <h3 data-i18n="work.afterTitle">After launch</h3>
+            <p data-i18n="work.after">I also look after the clinic’s domain, its hosting and its Google Business listing.</p>
+          </div>
+        </div>
+        <div class="work__close" data-reveal>
+          <p data-i18n="work.demo">I build a working demo of a website before I show it to a business.</p>
+        </div>
+      </section>
+
+      <section class="split" id="method" aria-labelledby="method-title">
+        <div class="split__head">
+          <h2 id="method-title" data-reveal data-i18n="method.title">How I work</h2>
+          <p data-reveal data-i18n="method.intro">I say plainly how these websites are made.</p>
+        </div>
+        <div class="split__body">
+          <ol class="steps">
+            <li data-reveal>
+              <h3 data-i18n="method.s1.title">Research</h3>
+              <p data-i18n="method.s1.text">I research the business first.</p>
+            </li>
+            <li data-reveal>
+              <h3 data-i18n="method.s2.title">Plan and brief</h3>
+              <p data-i18n="method.s2.text">I plan the site and write the build brief.</p>
+            </li>
+            <li data-reveal>
+              <h3 data-i18n="method.s3.title">Build</h3>
+              <p data-i18n="method.s3.text">I build from that brief with Claude Code, an AI coding tool. The result is a static site: HTML, CSS and JavaScript.</p>
+            </li>
+            <li data-reveal>
+              <h3 data-i18n="method.s4.title">Test and deploy</h3>
+              <p data-i18n="method.s4.text">I test the site and deploy it myself. It is hosted on Netlify.</p>
+            </li>
+          </ol>
+          <p class="statement" data-reveal data-i18n="method.close">The research, the plan, the brief and the testing are my work. The code is written with AI assistance. I say so here because a client or a reader should know.</p>
+        </div>
+      </section>
+
+      <section class="split" id="research" aria-labelledby="research-title">
+        <div class="split__head">
+          <h2 id="research-title" data-reveal data-i18n="research.title">Research and heritage</h2>
+        </div>
+        <div class="split__body pair">
+          <div data-reveal>
+            <h3 lang="en" data-i18n="research.artTitle">ArTourBagh</h3>
+            <p data-i18n="research.art1">ArTourBagh is a University of Bologna project on archaeology and cultural tourism in Baghdad.</p>
+            <p data-i18n="research.art2">I am the project’s first Young Heritage Ambassador, and I designed and led a statistical survey of students about what Iraqi heritage means to them.</p>
+            <p>
+              <a class="link" data-link="artourbagh" href="https://site.unibo.it/artourbagh/en" target="_blank" rel="noopener"><span data-i18n="research.artLink">Visit the project’s website</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+            </p>
+          </div>
+          <div id="paper" data-reveal>
+            <h3 data-i18n="research.paperTitle">An economics paper, in progress</h3>
+            <p data-i18n="research.paper">I am writing a research paper on one question: should Iraq save part of its oil revenue in a fund, the way Norway does? The Oil Fund Simulator, listed under Projects, puts the same question as a what-if.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" id="leadership" aria-labelledby="leadership-title">
+        <div class="split__head">
+          <h2 id="leadership-title" data-reveal data-i18n="leadership.title">Leadership</h2>
+          <p data-reveal data-i18n="leadership.intro">For three years I have held leadership roles in my school’s student organization.</p>
+        </div>
+        <div class="split__body">
+          <ol class="years">
+            <li data-reveal>
+              <p class="years__when" data-i18n="leadership.y1.year">2024–25</p>
+              <h3 data-i18n="leadership.y1.role">Head of Social Responsibility</h3>
+              <p data-i18n="leadership.y1.text">I ran donation campaigns, including a back-to-school drive and a Ramadan iftar campaign.</p>
+            </li>
+            <li data-reveal>
+              <p class="years__when" data-i18n="leadership.y2.year">2025–26</p>
+              <h3 data-i18n="leadership.y2.role">Head of Sports</h3>
+              <p data-i18n="leadership.y2.text">I organised sports tournaments, including football tournaments.</p>
+            </li>
+            <li data-reveal>
+              <p class="years__when" data-i18n="leadership.y3.year">2026–27</p>
+              <h3 data-i18n="leadership.y3.role">Head of Outreach</h3>
+              <p data-i18n="leadership.y3.text">My current role.</p>
+            </li>
+          </ol>
+          <div class="pair">
+            <div id="camp" data-reveal>
+              <h3 data-i18n="leadership.campTitle">Regional leadership camp</h3>
+              <p data-i18n="leadership.camp">Three years running, I was selected to represent my school at a regional student leadership camp.</p>
+            </div>
+            <div id="challenge" data-reveal>
+              <h3 data-i18n="leadership.challengeTitle">Iraq Investment Challenge</h3>
+              <p class="tag" data-i18n="leadership.status">Proposed, in development</p>
+              <p data-i18n="leadership.challenge">I proposed an inter-school virtual stock market competition for schools in Baghdad, Erbil and Sulaymaniyah. It has not run. Its scoring engine and leaderboard are on GitHub.</p>
+              <p>
+                <a class="link" data-link="repo:iraq-investment-challenge" href="https://github.com/fahedalhanawi2-wq/iraq-investment-challenge" target="_blank" rel="noopener"><span data-i18n="leadership.challengeLink">See the code on GitHub</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" id="projects" aria-labelledby="projects-title">
+        <div class="split__head">
+          <h2 id="projects-title" data-reveal data-i18n="projects.title">Projects</h2>
+          <p data-reveal data-i18n="projects.intro">The code for these is on GitHub. I designed and directed them and built them with Claude Code, the way I build websites.</p>
+        </div>
+        <div class="split__body">
+          <!-- One row per project in assets/data/projects.js. Written by `npm run build`. -->
+          <!-- build:projects -->
+          <span id="new-tab" hidden data-i18n="a11y.newTab">(opens in a new tab)</span>
+          <ul class="index">
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-daad" data-i18n="project.daad.name">daad</h3>
+              <p class="index__blurb" data-i18n="project.daad.blurb">An open-source toolkit for bilingual Arabic/English static sites. About 3 KB gzipped, with 35 tests. This site uses it.</p>
+              <p class="index__links">
+                <a class="link" id="project-daad-code" aria-labelledby="project-daad-code project-daad new-tab" href="https://github.com/fahedalhanawi2-wq/daad" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+                <a class="link" id="project-daad-live" aria-labelledby="project-daad-live project-daad new-tab" href="https://fahedalhanawi2-wq.github.io/daad/" target="_blank" rel="noopener" data-i18n="projects.live">Live page</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-iraq-oil-fund-simulator" data-i18n="project.iraq-oil-fund-simulator.name">Oil Fund Simulator</h3>
+              <p class="index__blurb" data-i18n="project.iraq-oil-fund-simulator.blurb">An interactive counterfactual: what if Iraq had saved part of its oil revenue since 2005? Built on OPEC and Central Bank of Iraq data.</p>
+              <p class="index__links">
+                <a class="link" id="project-iraq-oil-fund-simulator-code" aria-labelledby="project-iraq-oil-fund-simulator-code project-iraq-oil-fund-simulator new-tab" href="https://github.com/fahedalhanawi2-wq/iraq-oil-fund-simulator" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+                <a class="link" id="project-iraq-oil-fund-simulator-live" aria-labelledby="project-iraq-oil-fund-simulator-live project-iraq-oil-fund-simulator new-tab" href="https://fahedalhanawi2-wq.github.io/iraq-oil-fund-simulator/" target="_blank" rel="noopener" data-i18n="projects.live">Live page</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-transfer-price-index" data-i18n="project.transfer-price-index.name">Transfer Price Index</h3>
+              <p class="index__blurb" data-i18n="project.transfer-price-index.blurb">A price index of football transfer fees, 1992–2022, built with a hedonic regression on paid transfers in nine European leagues.</p>
+              <p class="index__links">
+                <a class="link" id="project-transfer-price-index-code" aria-labelledby="project-transfer-price-index-code project-transfer-price-index new-tab" href="https://github.com/fahedalhanawi2-wq/transfer-price-index" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-iraq-investment-challenge" data-i18n="project.iraq-investment-challenge.name">Investment Challenge engine</h3>
+              <p class="index__blurb" data-i18n="project.iraq-investment-challenge.blurb">The scoring engine and leaderboard for the proposed Iraq Investment Challenge.</p>
+              <p class="index__links">
+                <a class="link" id="project-iraq-investment-challenge-code" aria-labelledby="project-iraq-investment-challenge-code project-iraq-investment-challenge new-tab" href="https://github.com/fahedalhanawi2-wq/iraq-investment-challenge" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+                <a class="link" id="project-iraq-investment-challenge-live" aria-labelledby="project-iraq-investment-challenge-live project-iraq-investment-challenge new-tab" href="https://fahedalhanawi2-wq.github.io/iraq-investment-challenge/" target="_blank" rel="noopener" data-i18n="projects.live">Live page</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-baghdad-heritage-map" data-i18n="project.baghdad-heritage-map.name">Baghdad Heritage Map</h3>
+              <p class="index__blurb" data-i18n="project.baghdad-heritage-map.blurb">Twelve historic sites in Baghdad on one map, in English and Arabic, each with its dates and sources, and a walk through old Rusafa. An independent project.</p>
+              <p class="index__links">
+                <a class="link" id="project-baghdad-heritage-map-code" aria-labelledby="project-baghdad-heritage-map-code project-baghdad-heritage-map new-tab" href="https://github.com/fahedalhanawi2-wq/baghdad-heritage-map" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+                <a class="link" id="project-baghdad-heritage-map-live" aria-labelledby="project-baghdad-heritage-map-live project-baghdad-heritage-map new-tab" href="https://fahedalhanawi2-wq.github.io/baghdad-heritage-map/" target="_blank" rel="noopener" data-i18n="projects.live">Live page</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-global-macro-tracker" data-i18n="project.global-macro-tracker.name">Global Macro Tracker</h3>
+              <p class="index__blurb" data-i18n="project.global-macro-tracker.blurb">The S&amp;P 500, crude oil and gold rebased to 100, in Python. Refreshed weekly.</p>
+              <p class="index__links">
+                <a class="link" id="project-global-macro-tracker-code" aria-labelledby="project-global-macro-tracker-code project-global-macro-tracker new-tab" href="https://github.com/fahedalhanawi2-wq/Global-Macro-Tracker" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+              </p>
+            </li>
+            <li class="index__row" data-reveal>
+              <h3 class="index__name" id="project-baghdad-data-pipeline" data-i18n="project.baghdad-data-pipeline.name">Baghdad Data Pipeline</h3>
+              <p class="index__blurb" data-i18n="project.baghdad-data-pipeline.blurb">Hourly weather for Baghdad, collected by GitHub Actions since 5 March 2026.</p>
+              <p class="index__links">
+                <a class="link" id="project-baghdad-data-pipeline-code" aria-labelledby="project-baghdad-data-pipeline-code project-baghdad-data-pipeline new-tab" href="https://github.com/fahedalhanawi2-wq/Baghdad-Data-Pipeline" target="_blank" rel="noopener" data-i18n="projects.code">Code</a>
+              </p>
+            </li>
+          </ul>
+          <!-- /build:projects -->
+        </div>
+      </section>
+    </div>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <h2 id="contact-title" data-reveal data-i18n="contact.title">Start with a message</h2>
+        <p class="contact__text" data-reveal data-i18n="contact.text">If your business in Baghdad needs a website in Arabic and English, message me on WhatsApp. I answer in Arabic or English.</p>
+        <p class="contact__actions" data-reveal>
+          <a class="button" data-magnetic data-link="whatsapp" href="https://wa.me/9647863004260" target="_blank" rel="noopener"><span class="button__label"><span data-i18n="contact.cta">Message me on WhatsApp</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+        </p>
+        <dl class="contact__lines" data-reveal>
+          <div>
+            <dt data-i18n="nav.whatsapp">WhatsApp</dt>
+            <dd><a class="link" data-link="whatsapp" href="https://wa.me/9647863004260" target="_blank" rel="noopener"><bdi dir="ltr" data-site="phone">+964 786 300 4260</bdi> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a></dd>
+          </div>
+          <div>
+            <dt data-i18n="contact.github">GitHub profile</dt>
+            <dd><a class="link" data-link="github" href="https://github.com/fahedalhanawi2-wq" target="_blank" rel="noopener"><bdi dir="ltr" data-site="githubHost">github.com/fahedalhanawi2-wq</bdi> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="footer.copy">© 2026 Fahed Alhanawi. Baghdad, Iraq.</p>
+    <p data-i18n="footer.built">Designed and directed by Fahed Alhanawi, built with Claude Code. Bilingual with daad.</p>
+    <p><a class="link" href="#map" data-i18n="footer.top">Back to the map</a></p>
+  </footer>
+
+  <script src="assets/daad.min.js" defer></script>
+  <script src="assets/data/site.js" defer></script>
+  <script src="assets/data/projects.js" defer></script>
+  <script src="assets/data/messages.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/map-layout.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/page.js" defer></script>
+</body>
+</html>
